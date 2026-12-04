@@ -21,23 +21,27 @@ function new_task() {
 
 function show_task (){
 
-    let new_li = ''
-
+    copmplete_list.textContent = '';
     list.forEach((item, index) => {
+        const li = document.createElement('li');
+        li.className = item.conclude ? 'task done' : 'task';
 
-        new_li = new_li + `
+        const check = document.createElement('img');
+        check.src = './assets/img/check.png';
+        check.alt = 'check';
+        check.addEventListener('click', () => conclude_task(index));
 
-        <li class="task ${item.conclude && "done"}">
-            <img src="./assets/img/check.png" alt="check" onclick="conclude_task(${index})">
-                <p>${item.task}</p>
-            <img src="./assets/img/trash.png" alt="trash" onclick="deleteItem(${index})">
-        </li>
+        const description = document.createElement('p');
+        description.textContent = item.task;
 
-        `
+        const trash = document.createElement('img');
+        trash.src = './assets/img/trash.png';
+        trash.alt = 'trash';
+        trash.addEventListener('click', () => deleteItem(index));
 
-    })
-
-    copmplete_list.innerHTML = new_li;
+        li.append(check, description, trash);
+        copmplete_list.appendChild(li);
+    });
 
     localStorage.setItem('lista', JSON.stringify(list))
 }
