@@ -67,3 +67,8 @@ function reloadScreen(){
 
 reloadScreen();
 button.addEventListener('click', new_task);
+input.addEventListener('keydown', (event) => {
+    if (event.key !== 'Enter' || event.isComposing) return;
+    event.preventDefault();
+    new_task();
+});
