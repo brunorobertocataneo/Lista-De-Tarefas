@@ -55,11 +55,16 @@ function deleteItem (index){
 }
 
 function reloadScreen(){
-    const taskLocalStorege = localStorage.getItem('lista')
-
-    if (taskLocalStorege){
-    list = JSON.parse(taskLocalStorege);
+    let saved;
+    try {
+        saved = JSON.parse(localStorage.getItem('lista'));
+    } catch {
+        return;
     }
+
+    if (!Array.isArray(saved)) return;
+
+    list = saved.filter(item => item && typeof item.task === 'string' && typeof item.conclude === 'boolean');
     show_task()
 }
 
