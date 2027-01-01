@@ -39,7 +39,11 @@ function show_task (){
 
     copmplete_list.innerHTML = new_li;
 
-    localStorage.setItem('lista', JSON.stringify(list))
+    try {
+        localStorage.setItem('lista', JSON.stringify(list));
+    } catch {
+        // A lista continua disponível nesta página mesmo sem persistência.
+    }
 }
 
 function conclude_task (index){
